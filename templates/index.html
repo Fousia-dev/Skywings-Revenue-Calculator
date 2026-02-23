@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airline Revenue Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align:center; font-size:40px;">🛫</div>        
+        <h1>✈ Skywings Revenue Calculator</h1>
+
+        <form action="/calculate" method="post">
+
+            <label>Economy Passengers</label>
+            <input type="number" name="economy" required>
+
+            <label>Business Passengers</label>
+            <input type="number" name="business" required>
+
+            <label>First Class Passengers</label>
+            <input type="number" name="first" required>
+
+            <label>Distance (km)</label>
+            <input type="number" name="distance" required>
+
+            <label>Aircraft Type</label>
+            <select name="aircraft">
+                <option value="A320">A320</option>
+                <option value="B737">B737</option>
+                <option value="A380">A380</option>
+            </select>
+
+            <button type="submit">Calculate Revenue</button>
+        </form>
+    </div>
+</body>
+</html>

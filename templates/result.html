@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Revenue Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✈ Revenue Breakdown</h1>
+
+        <div class="result-box">
+            <p><strong>Base Revenue:</strong> ₹ {{ base }}</p>
+            <p><strong>Surcharge:</strong> ₹ {{ surcharge }}</p>
+            <p><strong>Discount:</strong> ₹ {{ discount }}</p>
+            <p><strong>Bonus:</strong> ₹ {{ bonus }}</p>
+
+            <h2>Total Revenue: ₹ <span id="totalValue">{{ total }}</span></h2>
+        </div>
+
+        <a href="/" class="back-btn">⬅ Back</a>
+    </div>
+<script>
+    let value = parseInt(document.getElementById("totalValue").innerText);
+    let display = document.getElementById("totalValue");
+    let count = 0;
+
+    let interval = setInterval(() => {
+        count += Math.ceil(value / 50);
+        if (count >= value) {
+            count = value;
+            clearInterval(interval);
+        }
+        display.innerText = count;
+    }, 20);
+</script>
+</body>
+</html>
